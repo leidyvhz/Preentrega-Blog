@@ -16,8 +16,8 @@
         </div>
 
         <div class="campo">
-            <label>Descripción:</label>
-            <textarea name="descripcion" required>{{ post.descripcion }}</textarea>
+            <label>Contenido:</label>
+            <textarea name="contenido" required>{{ post.contenido }}</textarea>
         </div>
 
         <div class="campo">
@@ -28,8 +28,8 @@
         <div class="campo">
             <label>Imagen actual:</label>
 
-            {% if post.url_imagen %}
-                <img src="{{ post.url_imagen.url }}"
+            {% if post.imagen %}
+                <img src="{{ post.imagen.url }}"
                      alt="Imagen del post"
                      class="imagen-actual">
             {% else %}

@@ -6,6 +6,13 @@ Proyecto web desarrollado con Django para la gestión integral de un blog con si
 
 Este repositorio contiene la estructura completa de un proyecto Django para construir un blog web avanzado. El sistema incluye autenticación de usuarios, vinculación automática de perfiles de autor, subida de imágenes optimizada mediante formularios y vistas protegidas, además de secciones interactivas como comentarios.
 
+## Tecnologías Utilizadas
+
+* **Backend:** Python 3, Django 6.1
+* **Frontend:** HTML5, CSS3 (Flexbox y Grid), JavaScript (AJAX / Fetch API)
+* **Base de datos:** SQLite3
+* **Servicios y seguridad:** SMTP (Gmail) para recuperación de contraseña y formulario de contacto, gestión de credenciales con variables de entorno (`.env`) y control de versiones con Git / GitHub
+
 ## Estructura del Proyecto
 
 ```text
@@ -67,6 +74,7 @@ blog_consola/
 │   ├── tests.py
 │   ├── urls.py                # Enrutamiento local de la aplicación
 │   └── views.py               # Lógica de negocio, vistas protegidas, moderación, chat y CRUDs
+├── .env                       # Variables de entorno que consume el proyecto
 ├── .gitignore                 # Archivos excluidos del control de versiones
 ├── db.sqlite3                 # Base de datos SQLite local
 ├── manage.py                  # Script de gestión para comandos de Django
@@ -74,13 +82,17 @@ blog_consola/
 └── requirements.txt           # Dependencias del proyecto Python
 ```
 
+# Base de datos y archivos multimedia
+
+Tanto db.sqlite3 como la carpeta media/ están excluidos del control de versiones para mantener limpio el repositorio; db.sqlite3 se regenera automáticamente al ejecutar las migraciones y media/ se crea al subir imágenes de perfil o publicaciones.
+
 # Instalación y Ejecución
 
 1. Clonar el repositorio:
 
 ``` bash
 git clone https://github.com/leidyvhz/Preentrega-Blog.git
-cd blog_consola
+cd Preentrega-Blog/blog_consola
 ```
 
 2. Crear y activar el entorno virtual:
@@ -102,22 +114,28 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-4. Aplicar migraciones:
+4. Configurar el archivo `.env` en `blog_consola/` con tus credenciales SMTP de Gmail (opcional si solo probarás en local sin envío de correos).
+
+5. Aplicar migraciones (esto generará la base de datos local `db.sqlite3`):
 
 ``` bash
 python manage.py makemigrations
 python manage.py migrate
 ```
 
-5. Crear un superusuario (para el panel de administración):
+6. Crear un superusuario (para el panel de administración):
 ``` bash
 python manage.py createsuperuser
 ```
 
-6. Ejecutar el servidor de desarrollo:
+7. Ejecutar el servidor de desarrollo:
 ``` bash
 python manage.py runserver
 ```
 
-7. Abrir en el navegador:
+8. Abrir en el navegador:
 Ingresa a http://127.0.0.1:8000/ para explorar la plataforma.
+
+## Autor
+
+**Leidy** — [GitHub (@leidyvhz)](https://github.com/leidyvhz)

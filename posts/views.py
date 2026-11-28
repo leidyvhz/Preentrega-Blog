@@ -78,7 +78,6 @@ def revisar_post(request,post_id):
             messages.error(request,"Acción no valida")
             return redirect("posts_pendientes")
 
-    print("ESTADO",post.estado)
     return redirect("posts_pendientes")
 
 
@@ -546,9 +545,6 @@ def calificar_post(request, post_id):
                 form.cleaned_data["estrellas"]
             )
 
-            print("ESTRELLAS RECIBIDAS:", estrellas)
-            print("TIPO:", type(estrellas))
-
             # Comprobamos que esté entre 1 y 5
             if estrellas < 1 or estrellas > 5:
 
@@ -587,8 +583,6 @@ def calificar_post(request, post_id):
 
         else:
 
-            print("ERRORES DEL FORMULARIO:", form.errors)
-
             messages.error(
                 request,
                 "No se pudo guardar tu calificación."
@@ -617,12 +611,12 @@ def editar_post(request, id):
     if request.method == "POST":
 
         post.titulo = request.POST["titulo"]
-        post.descripcion = request.POST["descripcion"]
+        post.contenido = request.POST["contenido"]
 
-        nueva_imagen = request.FILES.get("url_imagen")
+        nueva_imagen = request.FILES.get("imagen")
 
         if nueva_imagen:
-            post.url_imagen = nueva_imagen
+            post.imagen = nueva_imagen
 
         post.save()
 
