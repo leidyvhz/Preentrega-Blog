@@ -138,4 +138,4 @@ Ingresa a http://127.0.0.1:8000/ para explorar la plataforma.
 
 ## Autor
 
-**Leidy** — [GitHub (@leidyvhz)](https://github.com/leidyvhz)
+**Leidy Venus Herrera Zapata** — [GitHub (@leidyvhz)](https://github.com/leidyvhz)
